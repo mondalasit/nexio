@@ -61,7 +61,7 @@ export default function CreatePost({ onPostCreated }) {
         >
           <input
             type="file"
-            accept="image/\*"
+            accept="image/*"
             onChange={(e) => setImage(e.target.files[0])}
             style={{ fontSize: "14px" }}
           />

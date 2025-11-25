@@ -29,6 +29,11 @@ export default function Post({ post: initialPost }) {
     }
   };
 
+  // Safety check for user data
+  if (!post.user) {
+    return null;
+  }
+
   return (
     <div
       style={{
@@ -52,10 +57,13 @@ export default function Post({ post: initialPost }) {
             alignItems: "center",
             justifyContent: "center",
             marginRight: "12px",
+            fontSize: "14px",
+            fontWeight: "600",
+            color: "#1877f2",
           }}
         >
-          {post.user.firstName[0]}
-          {post.user.lastName[0]}
+          {post.user.firstName?.[0]}
+          {post.user.lastName?.[0]}
         </div>
         <div>
           <div style={{ fontWeight: "600" }}>
@@ -132,10 +140,18 @@ export default function Post({ post: initialPost }) {
                 borderRadius: "18px",
               }}
             >
-              <div style={{ fontWeight: "600", fontSize: "13px" }}>
-                {c.user.firstName} {c.user.lastName}
-              </div>
-              <div style={{ fontSize: "15px" }}>{c.text}</div>
+              {c.user ? (
+                <>
+                  <div style={{ fontWeight: "600", fontSize: "13px" }}>
+                    {c.user.firstName} {c.user.lastName}
+                  </div>
+                  <div style={{ fontSize: "15px" }}>{c.text}</div>
+                </>
+              ) : (
+                <div style={{ fontSize: "15px", color: "#65676b" }}>
+                  [Deleted User]: {c.text}
+                </div>
+              )}
             </div>
           ))}
         </div>
